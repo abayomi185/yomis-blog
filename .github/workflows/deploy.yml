@@ -31,9 +31,6 @@ jobs:
         with:
           run_install: true
 
-      - name: Build project
-        run: pnpm build
-
       - name: Determine environment
         id: env
         run: |
@@ -46,6 +43,12 @@ jobs:
           else
             echo "environment=production" >> $GITHUB_OUTPUT
           fi
+
+      # The adapter bakes the environment into the built wrangler config; `wrangler deploy --env` alone is ignored
+      - name: Build project
+        run: pnpm build
+        env:
+          CLOUDFLARE_ENV: ${{ steps.env.outputs.environment != 'production' && steps.env.outputs.environment || '' }}
 
       - name: Deploy
         id: deploy
