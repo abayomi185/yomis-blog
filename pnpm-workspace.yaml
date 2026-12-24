@@ -5,3 +5,8 @@ onlyBuiltDependencies:
   - protobufjs
   - sharp
   - workerd
+# Patched versions of transitives that upstream still pins to vulnerable ranges
+overrides:
+  '@tailwindcss/typography>postcss-selector-parser': ^6.1.6
+  svgo>css-select: ^7.0.0
+  svgo>css-what: ^8.1.0
