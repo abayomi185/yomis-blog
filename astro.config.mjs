@@ -1,9 +1,10 @@
 import { remarkReadingTime } from './src/utils/readingTime';
 import cloudflare from '@astrojs/cloudflare';
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 
 import expressiveCode from 'astro-expressive-code';
 import { defineConfig } from 'astro/config';
@@ -16,7 +17,6 @@ export default defineConfig({
   }),
   integrations: [
     react(),
-    tailwind(),
     sitemap(),
     expressiveCode({
       themes: ['github-light', 'github-dark'],
@@ -32,9 +32,13 @@ export default defineConfig({
       { protocol: 'https', hostname: 'draft.yomis.blog', pathname: '/**' }
     ]
   },
-  unified: {
-    remarkPlugins: [remarkReadingTime]
+  markdown: {
+    processor: unified({ remarkPlugins: [remarkReadingTime] })
   },
+  vite: {
+    plugins: [tailwindcss()]
+  },
+  compressHTML: true,
   redirects: {
     '/rss': {
       status: 302,

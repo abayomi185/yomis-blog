@@ -58,7 +58,7 @@ const actualGridCols =
   >
     {
       images.map((image) => (
-        <figure class="m-0 flex flex-col">
+        <figure class="m-0! flex flex-col">
           <Image
             src={(image.key as string) ?? (image.src as ImageMetadata)}
             alt={image.alt || ''}
